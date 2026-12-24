@@ -71,7 +71,8 @@ class NXOntology(Freezable, Generic[NodeT]):
         Serialize to node-link data.
         """
         path = fspath(path)
-        nld = node_link_data(self.graph)
+        # networkx 3.6 changed the default edges key from "links" to "edges"
+        nld = node_link_data(self.graph, edges="links")
         with fsspec.open(path, "wt", compression="infer") as write_file:
             json.dump(obj=nld, fp=write_file, indent=2, ensure_ascii=False)
             write_file.write("\n")  # json.dump does not include a trailing newline
@@ -84,7 +85,9 @@ class NXOntology(Freezable, Generic[NodeT]):
         path = fspath(path)
         with fsspec.open(path, "rt", compression="infer") as read_file:
             nld = json.load(read_file)
-        digraph = node_link_graph(nld, directed=True, multigraph=False)
+        # nxontology 0.5.0 wrote "edges" instead of "links" when used with networkx >= 3.6
+        edges = "edges" if "edges" in nld else "links"
+        digraph = node_link_graph(nld, directed=True, multigraph=False, edges=edges)
         assert isinstance(digraph, nx.DiGraph)
         # Construct an NXOntology from the DiGraph
         nxo = cls(digraph)

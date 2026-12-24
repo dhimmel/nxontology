@@ -1,3 +1,4 @@
+import json
 import pathlib
 from datetime import date
 from typing import Type
@@ -73,6 +74,34 @@ def test_nxontology_read_write_node_link_json(
     assert networkx.is_isomorphic(metal_nxo.graph, metal_nxo_roundtrip.graph)
     assert metal_nxo.graph.graph == metal_nxo_roundtrip.graph.graph
     assert list(metal_nxo.graph.nodes) == list(metal_nxo_roundtrip.graph.nodes)
+
+
+def test_write_node_link_json_edges_key(
+    metal_nxo: NXOntology[str], tmp_path: pathlib.Path
+) -> None:
+    """Existing consumers expect edges under the "links" key, regardless of networkx version."""
+    path = tmp_path.joinpath("node-link.json")
+    metal_nxo.write_node_link_json(path)
+    nld = json.loads(path.read_text())
+    assert nld.keys() == {"directed", "multigraph", "graph", "nodes", "links"}
+    assert {"source": "metal", "target": "precious"} in nld["links"]
+
+
+@pytest.mark.parametrize("edges_key", ["links", "edges"])
+def test_read_node_link_json_edges_key(tmp_path: pathlib.Path, edges_key: str) -> None:
+    """Released versions wrote either key, depending on the networkx version."""
+    nld = {
+        "directed": True,
+        "multigraph": False,
+        "graph": {"name": "Metals"},
+        "nodes": [{"id": "metal"}, {"id": "gold"}],
+        edges_key: [{"source": "metal", "target": "gold"}],
+    }
+    path = tmp_path.joinpath("node-link.json")
+    path.write_text(json.dumps(nld))
+    nxo: NXOntology[str] = NXOntology.read_node_link_json(path)
+    assert nxo.name == "Metals"
+    assert list(nxo.graph.edges) == [("metal", "gold")]
 
 
 def test_nxontology_check_is_dag(metal_nxo: NXOntology[str]) -> None:
