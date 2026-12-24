@@ -3,8 +3,9 @@ from __future__ import annotations
 import itertools
 import json
 import logging
+from collections.abc import Iterable
 from os import PathLike, fspath
-from typing import Any, Generic, Iterable, cast
+from typing import Any, Generic, cast
 
 import fsspec
 import networkx as nx
@@ -90,8 +91,7 @@ class NXOntology(Freezable, Generic[NodeT]):
         digraph = node_link_graph(nld, directed=True, multigraph=False, edges=edges)
         assert isinstance(digraph, nx.DiGraph)
         # Construct an NXOntology from the DiGraph
-        nxo = cls(digraph)
-        return nxo
+        return cls(digraph)
 
     def add_node(self, node_for_adding: NodeT, **attr: Any) -> None:
         """

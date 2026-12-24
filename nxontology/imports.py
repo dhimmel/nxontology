@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import logging
+from collections import Counter
 from datetime import date
 from os import PathLike
-from typing import AnyStr, BinaryIO, Counter, cast
+from typing import AnyStr, BinaryIO
 
 import networkx as nx
 from pronto import Ontology as Prontology  # type: ignore [attr-defined]
@@ -11,7 +12,6 @@ from pronto.term import Term
 
 from nxontology import NXOntology
 from nxontology.exceptions import NodeNotFound
-from nxontology.node import NodeT
 
 logger = logging.getLogger(__name__)
 
@@ -86,24 +86,20 @@ def from_file(handle: BinaryIO | str | PathLike[AnyStr]) -> NXOntology[str]:
 
 def _pronto_edges_for_term(
     term: Term, default_rel_type: str = "is a"
-) -> list[tuple[NodeT, NodeT, str]]:
+) -> list[tuple[str, str, str]]:
     """
     Extract edges including "is a" relationships for a Pronto term.
     https://github.com/althonos/pronto/issues/119#issuecomment-956541286
     """
-    rels = []
-    source_id = cast(NodeT, term.id)
-    for target in term.superclasses(distance=1, with_self=False):
-        rels.append((source_id, cast(NodeT, target.id), default_rel_type))
+    rels = [
+        (term.id, target.id, default_rel_type)
+        for target in term.superclasses(distance=1, with_self=False)
+    ]
     for rel_type, targets in term.relationships.items():
-        for target in sorted(targets):
-            rels.append(
-                (
-                    cast(NodeT, term.id),
-                    cast(NodeT, target.id),
-                    rel_type.name or rel_type.id,
-                )
-            )
+        rels.extend(
+            (term.id, target.id, rel_type.name or rel_type.id)
+            for target in sorted(targets)
+        )
     return rels
 
 
@@ -140,9 +136,7 @@ def pronto_to_multidigraph(
             namespace=term.namespace,
         )
     for term in onto.terms():
-        for source, target, key in _pronto_edges_for_term(  # type: ignore [var-annotated]
-            term, default_rel_type
-        ):
+        for source, target, key in _pronto_edges_for_term(term, default_rel_type):
             for node in source, target:
                 if node not in graph:
                     logger.warning(
@@ -218,9 +212,7 @@ def multidigraph_to_digraph(
 def read_gene_ontology(
     release: str = "current",
     source_file: str = "go-basic.json.gz",
-    rel_types: list[str]
-    | tuple[str, ...]
-    | None = (
+    rel_types: list[str] | tuple[str, ...] | None = (
         "is a",
         "part of",
         "regulates",

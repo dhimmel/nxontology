@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING, Any, Generic
+from typing import TYPE_CHECKING, Any, ClassVar, Generic
 
 if TYPE_CHECKING:
     from nxontology.ontology import NXOntology
@@ -17,7 +17,7 @@ class Similarity(Freezable, Generic[NodeT]):
     Compute intrinsic similarity metrics for a pair of nodes.
     """
 
-    default_results = [
+    default_results: ClassVar[list[str]] = [
         "node_0",
         "node_1",
         "node_0_subsumes_1",
@@ -140,7 +140,7 @@ class SimilarityIC(Similarity[NodeT]):
         self.ic_metric = ic_metric
         self.ic_metric_scaled = f"{ic_metric}_scaled"
 
-    default_results = [
+    default_results: ClassVar[list[str]] = [
         *Similarity.default_results,
         "ic_metric",
         "mica",

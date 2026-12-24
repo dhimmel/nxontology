@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import math
 import warnings
-from typing import TYPE_CHECKING, Any, Generic, Hashable, Iterator, TypeVar
+from collections.abc import Hashable, Iterator
+from typing import TYPE_CHECKING, Any, ClassVar, Generic, TypeVar
 
 import networkx as nx
 
@@ -26,7 +27,7 @@ class NodeInfo(Freezable, Generic[NodeT]):
     without requiring an external corpus to ascertain term frequency.
     """
 
-    ic_metrics: list[str] = [
+    ic_metrics: ClassVar[list[str]] = [
         "intrinsic_ic",
         "intrinsic_ic_sanchez",
     ]
