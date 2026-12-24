@@ -221,7 +221,7 @@ class NXOntology(Freezable, Generic[NodeT]):
         Return the Node_Info class to use for this ontology.
         Subclasses can override this to use a custom Node_Info class.
         For the complexity of typing this method, see
-        <https://github.com/related-sciences/nxontology/pull/26>.
+        <https://github.com/dhimmel/nxontology/pull/26>.
         """
         return NodeInfo
 

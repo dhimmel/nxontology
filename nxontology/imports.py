@@ -118,7 +118,7 @@ def pronto_to_multidigraph(
     ## References
 
     - https://github.com/althonos/pronto/issues/119
-    - https://github.com/related-sciences/nxontology/issues/14
+    - https://github.com/dhimmel/nxontology/issues/14
     """
     graph: nx.MultiDiGraph[str] = nx.MultiDiGraph()
     _apply_pronto_metadata(graph, onto)
