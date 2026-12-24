@@ -53,7 +53,7 @@ viz = ["pygraphviz>=2.0"]
 dev = [
     "fire",
     "pandas>=2.2.2",
-    "pre-commit",
+    "prek>=0.5.12",
     "pygraphviz",
     "pytest>=9.2",
 ]
@@ -77,28 +77,53 @@ filterwarnings = [
     "ignore:unknown element in `owl.Class`",
 ]
 
-[tool.black]
-target-version = ['py38', 'py39', 'py310', 'py311']
-
 [tool.ruff]
-target-version = "py38"
+target-version = "py311"
 line-length = 88
-ignore = [
-    "E402",  # ignore import-at-top-of-file violations
-    "E501",  # ignore line-length violations
-    "F811",  # ignore redefinition of a function
-    "B019",  # ignore functools cache/lru_cache
-    "UP030", # allow explicit positional string formatting
-]
+
+[tool.ruff.lint]
 select = [
     "B",  # flake8-bugbear
     "C",  # flake8-comprehensions
     "C90",  # mccabe
+    "D202",  # no blank line after a function docstring
+    "D206",  # docstring indented with spaces, not tabs
+    "D207",  # docstring not under-indented
+    "D208",  # docstring not over-indented
+    "D209",  # closing quotes of a multi-line docstring on their own line
+    "D210",  # no whitespace surrounding docstring text
+    "D213",  # summary of a multi-line docstring starts on the second line
+    "D300",  # triple double quotes for docstrings
+    "D301",  # raw docstrings when they contain backslashes
+    "D403",  # docstring first word capitalized
+    "D419",  # no empty docstrings
+    "DTZ",  # timezone-aware datetimes
     "E",  # pycodestyle errors
+    "EXE",  # shebangs and executable bits
     "F",  # pyflakes
+    "FURB",  # refurbish and modernize
     "I",  # isort
+    "ISC",  # implicit string concatenation
+    "PERF401",  # list comprehensions over append loops
+    "PGH",  # pygrep hooks: no blanket type ignores or noqa
+    "PIE",  # unnecessary statements
+    "PLC0415",  # imports at module top level
+    "PLE",  # pylint errors
+    "PLR0402",  # from imports over aliased submodule imports
+    "PLW",  # pylint warnings
+    "PT",  # flake8-pytest-style
+    "PTH",  # pathlib over os.path
+    "RET",  # return statements
+    "RSE",  # raise without unnecessary parentheses
+    "RUF",  # ruff
+    "SIM",  # simplify
+    "TID",  # tidy imports
     "UP",  # pyupgrade
     "W",  # pycode warnings
+    "YTT",  # sys.version comparisons
+]
+ignore = [
+    "E501",  # line too long
 ]
 
 # https://mypy.readthedocs.io/en/stable/config_file.html#using-a-pyproject-toml-file
