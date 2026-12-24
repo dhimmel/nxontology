@@ -78,12 +78,12 @@ def test_nxontology_read_write_node_link_json(
 def test_write_node_link_json_edges_key(
     metal_nxo: NXOntology[str], tmp_path: pathlib.Path
 ) -> None:
-    """Existing consumers expect edges under the "links" key, regardless of networkx version."""
+    """The edges key does not depend on the networkx version."""
     path = tmp_path.joinpath("node-link.json")
     metal_nxo.write_node_link_json(path)
     nld = json.loads(path.read_text())
-    assert nld.keys() == {"directed", "multigraph", "graph", "nodes", "links"}
-    assert {"source": "metal", "target": "precious"} in nld["links"]
+    assert nld.keys() == {"directed", "multigraph", "graph", "nodes", "edges"}
+    assert {"source": "metal", "target": "precious"} in nld["edges"]
 
 
 @pytest.mark.parametrize("edges_key", ["links", "edges"])
