@@ -92,5 +92,3 @@ def test_cache_on_node_info(metal_nxo: NXOntology[str]) -> None:
 def test_node_name(metal_nxo: NXOntology[str]) -> None:
     gold = metal_nxo.node_info("gold")
     assert gold.name == "gold"
-    with pytest.deprecated_call():
-        assert gold.label == "gold"

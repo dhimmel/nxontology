@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import math
-import warnings
 from collections.abc import Hashable, Iterator
 from typing import TYPE_CHECKING, Any, ClassVar, Generic, TypeVar
 
@@ -52,16 +51,6 @@ class NodeInfo(Freezable, Generic[NodeT]):
                 custom_field="node_label_attribute", default="label"
             )
         return None if value is None else str(value)
-
-    @property
-    def label(self) -> str | None:
-        """Human readable node name / label."""
-        warnings.warn(
-            "Node_Info.label is deprecated and will be removed. Use Node_Info.name instead.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-        return self.name
 
     @property
     def identifier(self) -> Any | None:
