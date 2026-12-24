@@ -9,6 +9,9 @@ pytest.importorskip("pygraphviz")
 from nxontology import NXOntology
 from nxontology.viz import create_similarity_graphviz
 
+# pygraphviz.AGraph.draw does not close the files it opens
+pytestmark = pytest.mark.filterwarnings("ignore:unclosed file:ResourceWarning")
+
 output_dir = pathlib.Path(__file__).parent.joinpath("viz_outputs")
 
 

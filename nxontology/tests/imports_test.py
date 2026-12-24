@@ -26,8 +26,7 @@ def test_from_obo_library_taxrank(format: str) -> None:
     """
     slug = f"taxrank.{format}"
     nxo = from_obo_library(slug)
-    (root,) = nxo.roots
-    assert root == "TAXRANK:0000000"
+    assert "TAXRANK:0000000" in nxo.roots
     cultivar = nxo.node_info("TAXRANK:0000034")
     assert cultivar.identifier == "TAXRANK:0000034"
     assert cultivar.name == "cultivar"

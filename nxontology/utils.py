@@ -57,4 +57,4 @@ def get_nxontology_version() -> str | None:
 
 
 def get_datetime_now() -> str:
-    return datetime.utcnow().replace(microsecond=0, tzinfo=timezone.utc).isoformat()
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
