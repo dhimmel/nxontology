@@ -3,8 +3,9 @@ from __future__ import annotations
 import abc
 import functools
 import importlib.metadata
-from datetime import datetime, timezone
-from typing import Callable, TypeVar
+from collections.abc import Callable
+from datetime import UTC, datetime
+from typing import TypeVar
 
 
 class Freezable(abc.ABC):
@@ -57,4 +58,4 @@ def get_nxontology_version() -> str | None:
 
 
 def get_datetime_now() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return datetime.now(UTC).replace(microsecond=0).isoformat()

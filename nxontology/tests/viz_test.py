@@ -1,10 +1,7 @@
 import pathlib
 import shutil
-from typing import List, Optional
 
 import pytest
-
-pytest.importorskip("pygraphviz")
 
 from nxontology import NXOntology
 from nxontology.viz import create_similarity_graphviz
@@ -22,7 +19,9 @@ def setup_module():
     output_dir.mkdir()
 
 
-@pytest.mark.parametrize("source,target", [("gold", "silver"), ("palladium", "metal")])
+@pytest.mark.parametrize(
+    ("source", "target"), [("gold", "silver"), ("palladium", "metal")]
+)
 @pytest.mark.parametrize("nodes_str", ["all", "union_ancestors"])
 def test_create_graphviz(
     metal_nxo_frozen: NXOntology[str],
@@ -32,7 +31,7 @@ def test_create_graphviz(
 ) -> None:
     id_ = f"{source}-{target}-{nodes_str}"
     if nodes_str == "all":
-        nodes: Optional[List[str]] = list(metal_nxo_frozen.graph)
+        nodes: list[str] | None = list(metal_nxo_frozen.graph)
     elif nodes_str == "union_ancestors":
         nodes = None
     else:

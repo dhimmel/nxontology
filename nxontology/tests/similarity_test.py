@@ -1,6 +1,6 @@
 import dataclasses
 import pathlib
-from typing import Callable
+from collections.abc import Callable
 
 import pandas as pd
 import pytest
@@ -12,7 +12,7 @@ from nxontology.similarity import Similarity, SimilarityIC
 
 
 @pytest.mark.parametrize(
-    "node_0, node_1, expected",
+    ("node_0", "node_1", "expected"),
     [
         ("metal", "metal", 1.0),
         ("copper", "copper", 1.0),
@@ -28,7 +28,7 @@ def test_similarity_batet(
 
 
 @pytest.mark.parametrize(
-    "node_0, node_1, expected",
+    ("node_0", "node_1", "expected"),
     [
         ("metal", "metal", "metal"),
         ("copper", "copper", "copper"),

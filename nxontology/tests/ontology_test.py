@@ -1,7 +1,6 @@
 import json
 import pathlib
-from datetime import date
-from typing import Type
+from datetime import UTC, datetime
 
 import networkx
 import pytest
@@ -14,7 +13,7 @@ from nxontology.ontology import NXOntology
 def test_add_nxontology_metadata() -> None:
     nxo: NXOntology[str] = NXOntology()
     assert "nxontology_version" in nxo.graph.graph
-    assert nxo.graph.graph["nxontology_created"].startswith(str(date.today().year))
+    assert nxo.graph.graph["nxontology_created"].startswith(str(datetime.now(UTC).year))
 
 
 def test_add_nxontology_no_metadata() -> None:
@@ -192,7 +191,7 @@ def test_custom_node_info_class() -> None:
 
     class CustomNxontology(NXOntology[str]):
         @classmethod
-        def _get_node_info_cls(cls) -> Type[CustomNodeInfo]:
+        def _get_node_info_cls(cls) -> type[CustomNodeInfo]:
             return CustomNodeInfo
 
         def node_info(self, node: str) -> CustomNodeInfo:
