@@ -107,7 +107,7 @@ def _pronto_edges_for_term(
     Extract edges including "is a" relationships for a Pronto term.
     https://github.com/althonos/pronto/issues/119#issuecomment-956541286
     """
-    rels = [
+    rels: list[tuple[str, str, str]] = [
         (term.id, target.id, default_rel_type)
         for target in term.superclasses(distance=1, with_self=False)
     ]

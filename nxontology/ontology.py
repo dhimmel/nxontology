@@ -33,7 +33,7 @@ class NXOntology(Freezable, Generic[NodeT]):
     def __init__(
         self,
         graph: nx.DiGraph[NodeT] | None = None,
-    ):
+    ) -> None:
         self.graph: nx.DiGraph[NodeT] = nx.DiGraph(graph)
         if graph is None:
             # Store the nxontology version that created the graph as metadata,

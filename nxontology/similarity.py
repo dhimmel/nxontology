@@ -29,7 +29,7 @@ class Similarity(Freezable, Generic[NodeT]):
         "batet_log",
     ]
 
-    def __init__(self, nxo: NXOntology[NodeT], node_0: NodeT, node_1: NodeT):
+    def __init__(self, nxo: NXOntology[NodeT], node_0: NodeT, node_1: NodeT) -> None:
         self.nxo = nxo
         self.node_0 = node_0
         self.node_1 = node_1
@@ -129,7 +129,7 @@ class SimilarityIC(Similarity[NodeT]):
         node_0: NodeT,
         node_1: NodeT,
         ic_metric: str = "intrinsic_ic_sanchez",
-    ):
+    ) -> None:
         super().__init__(nxo, node_0, node_1)
         ic_metrics = nxo._get_node_info_cls().ic_metrics
         if ic_metric not in ic_metrics:

@@ -34,7 +34,7 @@ class NodeInfo(Freezable, Generic[NodeT]):
     Each ic_metric has a scaled version accessible by adding a _scaled suffix.
     """
 
-    def __init__(self, nxo: NXOntology[NodeT], node: NodeT):
+    def __init__(self, nxo: NXOntology[NodeT], node: NodeT) -> None:
         if node not in nxo.graph:
             raise NodeNotFound(f"{node} not in graph.")
         self.nxo = nxo
