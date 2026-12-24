@@ -7,11 +7,12 @@ from os import PathLike
 from typing import AnyStr, BinaryIO
 
 import networkx as nx
-from pronto import Ontology as Prontology  # type: ignore [attr-defined]
+from pronto import Ontology as Prontology
 from pronto.term import Term
 
 from nxontology import NXOntology
 from nxontology.exceptions import NodeNotFound
+from nxontology.node import NodeT
 
 logger = logging.getLogger(__name__)
 
@@ -23,7 +24,7 @@ def pronto_to_nxontology(onto: Prontology) -> NXOntology[str]:
     Only is_a / subClassOf relationships are used for edges.
     """
     nxo: NXOntology[str] = NXOntology()
-    nxo.pronto = onto  # type: ignore [attr-defined]
+    nxo.pronto = onto  # ty: ignore[missing-attribute]
     _apply_pronto_metadata(nxo.graph, onto)
     for term in onto.terms():
         if term.obsolete:
@@ -50,7 +51,7 @@ def pronto_to_nxontology(onto: Prontology) -> NXOntology[str]:
     return nxo
 
 
-def _apply_pronto_metadata(graph: nx.Graph, onto: Prontology) -> None:
+def _apply_pronto_metadata(graph: nx.Graph[str], onto: Prontology) -> None:
     """Apply metadata from a pronto.Ontology to the networkx graph data."""
     metadata_fields = [
         ("ontology", onto.metadata.ontology),
@@ -105,7 +106,7 @@ def _pronto_edges_for_term(
 
 def pronto_to_multidigraph(
     onto: Prontology, default_rel_type: str = "is a"
-) -> nx.MultiDiGraph:
+) -> nx.MultiDiGraph[str]:
     """
     Convert a `pronto.Ontology` to a `networkx.MultiDiGraph`,
     including all relationship types including "is a".
@@ -119,7 +120,7 @@ def pronto_to_multidigraph(
     - https://github.com/althonos/pronto/issues/119
     - https://github.com/related-sciences/nxontology/issues/14
     """
-    graph = nx.MultiDiGraph()
+    graph: nx.MultiDiGraph[str] = nx.MultiDiGraph()
     _apply_pronto_metadata(graph, onto)
     for term in onto.terms():
         if term.obsolete:
@@ -153,11 +154,11 @@ def pronto_to_multidigraph(
 
 
 def multidigraph_to_digraph(
-    graph: nx.MultiDiGraph,
+    graph: nx.MultiDiGraph[NodeT],
     rel_types: list[str] | tuple[str, ...] | None = None,
     reverse: bool = True,
     reduce: bool = False,
-) -> nx.DiGraph:
+) -> nx.DiGraph[NodeT]:
     """
     Convert a networkx MultiDiGraph to a DiGraph by aggregating edges accross relationship types.
     Can be used to convert the output of `pronto_to_multidigraph` or the obonet package to a DiGraph
@@ -187,7 +188,7 @@ def multidigraph_to_digraph(
         )
     if reverse:
         graph = graph.reverse(copy=True)
-    digraph = nx.DiGraph(graph)
+    digraph: nx.DiGraph[NodeT] = nx.DiGraph(graph)
     if reduce:
         n_edges_before = digraph.number_of_edges()
         no_data_digraph = nx.transitive_reduction(digraph)
@@ -249,7 +250,7 @@ def read_gene_ontology(
         reduce=reduce,
     )
     go_nxo: NXOntology[str] = NXOntology(go_digraph)
-    go_nxo.pronto = go_pronto  # type: ignore [attr-defined]
+    go_nxo.pronto = go_pronto  # ty: ignore[missing-attribute]
     go_nxo.graph.graph["name"] = "Gene Ontology"
     go_nxo.graph.graph["source_url"] = url
     return go_nxo

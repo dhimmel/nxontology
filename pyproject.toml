@@ -52,10 +52,13 @@ viz = ["pygraphviz>=2.0"]
 [dependency-groups]
 dev = [
     "fire",
+    "pandas-stubs",
     "pandas>=2.2.2",
     "prek>=0.5.12",
     "pygraphviz",
     "pytest>=9.2",
+    "ty==1.5.0",
+    "types-networkx",
 ]
 
 [tool.setuptools]
@@ -126,28 +129,17 @@ ignore = [
     "E501",  # line too long
 ]
 
-# https://mypy.readthedocs.io/en/stable/config_file.html#using-a-pyproject-toml-file
-[tool.mypy]
-python_version = "3.8"
-strict = true
-pretty = true
-show_error_context = true
+[tool.ty.terminal]
+error-on-warning = true
 
-[[tool.mypy.overrides]]
-module = [
-    "*.tests.*",
-]
-disallow_untyped_defs = false
-disallow_untyped_decorators = false
-
-[[tool.mypy.overrides]]
-module = [
-    "fire.*",
-    "fsspec.*",
-    "networkx.*",
-    "setuptools.*",
-    "pandas.*",
-    "pytest.*",
-    "pygraphviz.*",
-]
-ignore_missing_imports = true
+# Opt-in rules that are off by default.
+[tool.ty.rules]
+blanket-ignore-comment = "error"
+disjoint-cast = "error"
+division-by-zero = "error"
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-missing-attribute = "error"
+possibly-missing-import = "error"
+possibly-unresolved-reference = "error"
+unsupported-dynamic-base = "error"

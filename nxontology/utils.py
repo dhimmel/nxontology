@@ -28,16 +28,17 @@ def cache_on_frozen(func: Callable[[T_Freezable], T]) -> Callable[[T_Freezable],
     References:
     - https://stackoverflow.com/q/64882468/4651668
     """
-    fname = func.__name__
+    fname = func.__name__  # ty: ignore[missing-attribute]
 
     @functools.wraps(func)
     def wrapped(self: T_Freezable) -> T:
         if not self.frozen:
             return func(self)
+        method_cache: dict[str, T]
         try:
-            method_cache: dict[str, T] = getattr(self, "__method_cache")
+            method_cache = getattr(self, "__method_cache")
         except AttributeError:
-            method_cache: dict[str, T] = {}  # type: ignore [no-redef]
+            method_cache = {}
             setattr(self, "__method_cache", method_cache)
         if fname not in method_cache:
             method_cache[fname] = func(self)

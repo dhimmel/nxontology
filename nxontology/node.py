@@ -14,8 +14,6 @@ if TYPE_CHECKING:
     from nxontology.ontology import NXOntology
 
 
-# Type definitions. networkx does not declare types.
-# https://github.com/networkx/networkx/issues/3988#issuecomment-639969263
 NodeT = TypeVar("NodeT", bound=Hashable)
 
 

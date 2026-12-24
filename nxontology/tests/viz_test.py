@@ -12,7 +12,7 @@ pytestmark = pytest.mark.filterwarnings("ignore:unclosed file:ResourceWarning")
 output_dir = pathlib.Path(__file__).parent.joinpath("viz_outputs")
 
 
-def setup_module():
+def setup_module() -> None:
     """Create empty viz_outputs directory before running tests in this module."""
     if output_dir.exists():
         shutil.rmtree(output_dir)

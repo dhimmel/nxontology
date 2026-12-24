@@ -61,7 +61,7 @@ def test_cache_on_frozen_leaves(metal_nxo: NXOntology[str]) -> None:
     cached_leaves = metal_nxo.leaves
     assert leaves is not cached_leaves
     assert "leaves" in getattr(metal_nxo, "__method_cache")
-    assert cached_leaves is metal_nxo.__method_cache["leaves"]  # type: ignore [attr-defined]
+    assert cached_leaves is getattr(metal_nxo, "__method_cache")["leaves"]
     # with warm cache
     assert metal_nxo.leaves is cached_leaves
 
