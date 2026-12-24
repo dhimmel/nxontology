@@ -112,11 +112,9 @@ using pronto to load the ontology:
 >>> # Note however that the default from_file reader only uses "is a" relationships.
 >>> # We can preserve all GO relationship types as follows
 >>> from collections import Counter
->>> import pronto
 >>> from nxontology import NXOntology
 >>> from nxontology.imports import pronto_to_multidigraph, multidigraph_to_digraph
->>> go_pronto = pronto.Ontology(handle=url)
->>> go_multidigraph = pronto_to_multidigraph(go_pronto)
+>>> go_multidigraph = pronto_to_multidigraph(nxo.pronto)
 >>> Counter(key for _, _, key in go_multidigraph.edges(keys=True))
 Counter({'is a': 71509,
          'part of': 7187,

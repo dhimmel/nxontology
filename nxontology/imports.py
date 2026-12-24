@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import date
 from os import PathLike
 from typing import AnyStr, BinaryIO
+from urllib.request import Request, urlopen
 
 import networkx as nx
 from pronto import Ontology as Prontology
@@ -15,6 +16,21 @@ from nxontology.exceptions import NodeNotFound
 from nxontology.node import NodeT
 
 logger = logging.getLogger(__name__)
+
+# The Gene Ontology CDN rejects the default Python urllib user agent with a 403.
+USER_AGENT = "nxontology (+https://github.com/dhimmel/nxontology)"
+
+
+def _read_pronto(handle: BinaryIO | str | PathLike[AnyStr]) -> Prontology:
+    """
+    Create a `pronto.Ontology`, opening http(s) URLs with our own user agent.
+    Ontologies imported by the requested one are still fetched by pronto.
+    """
+    if isinstance(handle, str) and handle.startswith(("http://", "https://")):
+        request = Request(handle, headers={"User-Agent": USER_AGENT})
+        with urlopen(request, timeout=30) as response:
+            return Prontology(handle=response)
+    return Prontology(handle=handle)
 
 
 def pronto_to_nxontology(onto: Prontology) -> NXOntology[str]:
@@ -65,9 +81,8 @@ def _apply_pronto_metadata(graph: nx.Graph[str], onto: Prontology) -> None:
 def from_obo_library(slug: str) -> NXOntology[str]:
     """
     Read ontology from <http://www.obofoundry.org/>.
-    Delegates to [`pronto.Ontology.from_obo_library`](https://pronto.readthedocs.io/en/stable/api/pronto.Ontology.html#pronto.Ontology.from_obo_library).
     """
-    onto = Prontology.from_obo_library(slug=slug)
+    onto = _read_pronto(f"http://purl.obolibrary.org/obo/{slug}")
     nxo = pronto_to_nxontology(onto)
     nxo.graph.graph["from_obo_library"] = slug
     return nxo
@@ -81,7 +96,7 @@ def from_file(handle: BinaryIO | str | PathLike[AnyStr]) -> NXOntology[str]:
     handle: Either the path to a file or a binary file handle
         that contains a serialized version of the ontology.
     """
-    onto = Prontology(handle=handle)
+    onto = _read_pronto(handle)
     return pronto_to_nxontology(onto)
 
 
@@ -241,7 +256,7 @@ def read_gene_ontology(
         date.fromisoformat(release)  # check that release is a valid date
         url = f"http://release.geneontology.org/{release}/ontology/{source_file}"
     logger.info(f"Loading Gene Ontology into Pronto from <{url}>.")
-    go_pronto = Prontology(handle=url)
+    go_pronto = _read_pronto(url)
     go_multidigraph = pronto_to_multidigraph(go_pronto, default_rel_type="is a")
     go_digraph = multidigraph_to_digraph(
         go_multidigraph,
