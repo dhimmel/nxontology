@@ -1,6 +1,6 @@
 import networkx as nx
 import pytest
-from pronto import Ontology  # type: ignore [attr-defined]
+from pronto import Ontology
 
 from nxontology.imports import (
     from_file,
@@ -64,8 +64,8 @@ def test_pronto_to_multidigraph(format: str) -> None:
     assert graph.has_edge(u="TAXRANK:0000034", v="TAXRANK:0000000", key="is_a")
 
 
-def test_multigraph_to_digraph():
-    mdg = nx.MultiDiGraph()
+def test_multigraph_to_digraph() -> None:
+    mdg: nx.MultiDiGraph[str] = nx.MultiDiGraph()
     mdg.add_edge("a", "b", key="rel_type 1")
     mdg.add_edge("a", "b", key="rel_type 2")
     mdg.add_edge("b", "c", key="rel_type 1")
@@ -89,7 +89,7 @@ def test_multigraph_to_digraph():
     assert dg.nodes["a"]["attribute"] == "preserve me"
 
 
-def test_read_gene_ontology():
+def test_read_gene_ontology() -> None:
     nxo = read_gene_ontology(release="2021-02-01")
     assert nxo.graph.graph["name"] == "Gene Ontology"
     assert nxo.graph.graph["ontology"] == "go"

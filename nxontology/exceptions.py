@@ -14,5 +14,5 @@ class DuplicateError(NXO_Exception):
     """
 
 
-class NodeNotFound(NXO_Exception, nx_exception.NodeNotFound):  # type: ignore [misc]
+class NodeNotFound(NXO_Exception, nx_exception.NodeNotFound):
     """Exception raised if requested node is not present in the graph."""

@@ -5,7 +5,7 @@ import json
 import logging
 from collections.abc import Iterable
 from os import PathLike, fspath
-from typing import Any, Generic, cast
+from typing import Any, Generic
 
 import fsspec
 import networkx as nx
@@ -32,9 +32,9 @@ class NXOntology(Freezable, Generic[NodeT]):
 
     def __init__(
         self,
-        graph: nx.DiGraph | None = None,
+        graph: nx.DiGraph[NodeT] | None = None,
     ):
-        self.graph = nx.DiGraph(graph)
+        self.graph: nx.DiGraph[NodeT] = nx.DiGraph(graph)
         if graph is None:
             # Store the nxontology version that created the graph as metadata,
             # in case there are compatability issues in the future.
@@ -174,7 +174,7 @@ class NXOntology(Freezable, Generic[NodeT]):
     @property
     def frozen(self) -> bool:
         """Whether the graph is currently frozen."""
-        return cast(bool, nx.is_frozen(self.graph))
+        return nx.is_frozen(self.graph)
 
     def similarity(
         self,
@@ -266,16 +266,14 @@ class NXOntology(Freezable, Generic[NodeT]):
         """
         Total number of nodes in the graph.
         """
-        # int wrapper is solely to satisfy mypy
-        return int(self.graph.number_of_nodes())
+        return self.graph.number_of_nodes()
 
     @property
     def n_edges(self) -> int:
         """
         Total number of edges in the graph.
         """
-        # int wrapper is solely to satisfy mypy
-        return int(self.graph.number_of_edges())
+        return self.graph.number_of_edges()
 
     def set_graph_attributes(
         self,

@@ -17,7 +17,7 @@ def test_add_nxontology_metadata() -> None:
 
 
 def test_add_nxontology_no_metadata() -> None:
-    graph = networkx.DiGraph()
+    graph: networkx.DiGraph[str] = networkx.DiGraph()
     nxo: NXOntology[str] = NXOntology(graph)
     # When providing an existing graph, we do not update metadata,
     # although this is not a firm decision that this is the right behavior.
@@ -202,7 +202,7 @@ def test_custom_node_info_class() -> None:
     nxo = CustomNxontology()
     nxo.add_node("a", name="a_name")
     assert nxo.node_info("a").custom_property == "custom"
-    assert nxo.node_info_by_name("a_name").custom_property == "custom"  # type: ignore [attr-defined]
+    assert nxo.node_info_by_name("a_name").custom_property == "custom"  # ty: ignore[missing-attribute]
     similarity = nxo.similarity("a", "a")
-    assert similarity.info_0.custom_property == "custom"  # type: ignore [attr-defined]
-    assert similarity.info_1.custom_property == "custom"  # type: ignore [attr-defined]
+    assert similarity.info_0.custom_property == "custom"  # ty: ignore[missing-attribute]
+    assert similarity.info_1.custom_property == "custom"  # ty: ignore[missing-attribute]
