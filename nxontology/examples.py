@@ -31,7 +31,7 @@ def create_disconnected_nxo() -> NXOntology[str]:
     """
     Fictitious ontology with disjoint / disconnected components.
     Has multiple root nodes. Helpful for testing.
-    https://github.com/related-sciences/nxontology/issues/4
+    https://github.com/dhimmel/nxontology/issues/4
     """
     nxo: NXOntology[str] = NXOntology()
     nxo.add_node("water")

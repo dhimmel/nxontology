@@ -1,8 +1,7 @@
 # NetworkX-based Python library for representing ontologies
 
-[![GitHub Actions CI Build Status](https://img.shields.io/github/actions/workflow/status/related-sciences/nxontology/build.yaml?branch=main&label=actions&style=for-the-badge&logo=github&logoColor=white)](https://github.com/related-sciences/nxontology/actions)  
-[![Software License](https://img.shields.io/github/license/related-sciences/nxontology?style=for-the-badge&logo=Apache&logoColor=white)](https://github.com/related-sciences/nxontology/blob/main/LICENSE)  
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg?style=for-the-badge&logo=Python&logoColor=white)](https://github.com/psf/black)  
+[![GitHub Actions CI Build Status](https://img.shields.io/github/actions/workflow/status/dhimmel/nxontology/build.yaml?branch=main&label=actions&style=for-the-badge&logo=github&logoColor=white)](https://github.com/dhimmel/nxontology/actions)  
+[![Software License](https://img.shields.io/github/license/dhimmel/nxontology?style=for-the-badge&logo=Apache&logoColor=white)](https://github.com/dhimmel/nxontology/blob/main/LICENSE)  
 [![PyPI](https://img.shields.io/pypi/v/nxontology.svg?style=for-the-badge&logo=PyPI&logoColor=white)](https://pypi.org/project/nxontology/)  
 
 ## Summary
@@ -14,7 +13,7 @@ Currently, the main area of functionality is computing similarity measures betwe
 
 Here, we'll use the example [metals ontology](https://jbiomedsem.biomedcentral.com/articles/10.1186/2041-1480-2-5/figures/1 "From Figure 1 of Disjunctive shared information between ontology concepts: application to Gene Ontology. Couto & Silva. 2011. Released under CC BY 2.0."):
 
-![Metals ontology from Couto & Silva (2011)](https://raw.githubusercontent.com/related-sciences/nxontology/13de9d63ac9d08ffc1e25ee80e912c611b990473/media/metals.svg?sanitize=true)
+![Metals ontology from Couto & Silva (2011)](https://raw.githubusercontent.com/dhimmel/nxontology/13de9d63ac9d08ffc1e25ee80e912c611b990473/media/metals.svg?sanitize=true)
 <!-- use absolute URL instead of media/metals.svg for PyPI long_description -->
 
 Note that `NXOntology` represents the ontology as a [`networkx.DiGraph`](https://networkx.org/documentation/stable/reference/classes/digraph.html), where edge direction goes from superterm to subterm.
@@ -68,13 +67,13 @@ gviz = create_similarity_graphviz(
     nodes=list(metals.graph),
 )
 # draw to PNG file
-gviz.draw("metals-sim-gold-silver-all.png"))
+gviz.draw("metals-sim-gold-silver-all.png")
 ```
 
 Resulting in the following figure:
 <!-- from test output: cp nxontology/tests/viz_outputs/metals-sim-gold-silver-all.png media/ -->
 
-![Metals ontology from Couto & Silva (2011) showing similarity between gold and silver](https://raw.githubusercontent.com/related-sciences/nxontology/13de9d63ac9d08ffc1e25ee80e912c611b990473/media/metals-sim-gold-silver-all.png)
+![Metals ontology from Couto & Silva (2011) showing similarity between gold and silver](https://raw.githubusercontent.com/dhimmel/nxontology/13de9d63ac9d08ffc1e25ee80e912c611b990473/media/metals-sim-gold-silver-all.png)
 
 The two query nodes (gold & silver) are outlined with a bold dashed line.
 Node fill color corresponds to the Sánchez information content, such that darker nodes have higher IC.
@@ -138,7 +137,7 @@ Users can also create their own `networkx.DiGraph` to use this package.
 
 ### Prebuilt Ontologies
 
-The [nxontology-data](https://github.com/related-sciences/nxontology-data) repository creates NXOntology objects for many popular ontologies / taxonomies.
+The [nxontology-data](https://github.com/dhimmel/nxontology-data) repository creates NXOntology objects for many popular ontologies / taxonomies.
 
 ## Installation
 
@@ -153,35 +152,29 @@ pip install nxontology[viz]
 ```
 
 The extra `viz` dependencies are required for the `nxontology.viz` module.
-This includes [pygraphviz](https://pygraphviz.github.io/), which requires a pre-existing [graphviz](https://graphviz.org/) installation.
+This includes [pygraphviz](https://pygraphviz.github.io/), whose wheels bundle [graphviz](https://graphviz.org/).
+Platforms without a wheel need a pre-existing graphviz installation.
 
 ## Development
 
 Some helpful development commands:
 
 ```shell
-# create a virtual environment for development
-python3 -m venv .venv
+# install the package and its dev dependency group
+uv sync
 
-# activate virtual environment
-source .venv/bin/activate
+# install git hooks
+uv run prek install
 
-# install package for development
-pip install --editable ".[dev,viz]"
-
-# Set up the git pre-commit hooks.
-# `git commit` will now trigger automatic checks including linting.
-pre-commit install
-
-# Run all pre-commit checks (CI will also run this).
-pre-commit run --all
+# run all prek checks
+uv run prek run --all-files
 
 # run tests
-pytest
+uv run pytest
 ```
 
-Releases are created on [GitHub](https://github.com/related-sciences/nxontology/releases).
-The [release action](https://github.com/related-sciences/nxontology/actions/workflows/release.yaml) defined by [`release.yaml`](https://github.com/related-sciences/nxontology/blob/main/.github/workflows/release.yaml) will build the distribution and upload to [PyPI](https://pypi.org/project/nxontology/).
+Releases are created on [GitHub](https://github.com/dhimmel/nxontology/releases).
+The [release action](https://github.com/dhimmel/nxontology/actions/workflows/release.yaml) defined by [`release.yaml`](https://github.com/dhimmel/nxontology/blob/main/.github/workflows/release.yaml) will build the distribution and upload to [PyPI](https://pypi.org/project/nxontology/) using [trusted publishing](https://docs.pypi.org/trusted-publishers/).
 The package version is automatically generated from the git tag by [`setuptools_scm`](https://github.com/pypa/setuptools_scm).
 
 ## Bibliography

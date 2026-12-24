@@ -105,7 +105,7 @@ def test_read_gene_ontology() -> None:
     # Transitive reduction should remove this edge
     # from "defense response to insect" to "negative regulation of defense response to insect"
     # since it is redundant with a more specific ancestral path.
-    # https://github.com/related-sciences/nxontology/pull/16
+    # https://github.com/dhimmel/nxontology/pull/16
     assert not nxo.graph.has_edge("GO:0002213", "GO:1900366")
     # GO:0002213 --> GO:2000068 --> GO:1900366 is more specific
     assert nxo.graph.has_edge("GO:0002213", "GO:2000068")
