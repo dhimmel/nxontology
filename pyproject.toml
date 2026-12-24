@@ -65,6 +65,18 @@ include-package-data = false
 [tool.setuptools.package-data]
 nxontology = ["py.typed"]
 
+[tool.pytest]
+strict = true
+testpaths = ["nxontology/tests"]
+filterwarnings = [
+    "error",
+    # pronto annotates with typing.ByteString, deprecated until its removal in Python 3.17
+    "ignore:'typing.ByteString':DeprecationWarning",
+    # pronto skips OWL annotations that nxontology does not use
+    "ignore:cannot process plain `owl.AnnotationProperty`",
+    "ignore:unknown element in `owl.Class`",
+]
+
 [tool.black]
 target-version = ['py38', 'py39', 'py310', 'py311']
 
