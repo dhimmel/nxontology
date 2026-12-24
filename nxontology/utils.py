@@ -42,7 +42,7 @@ def cache_on_frozen(func: Callable[[T_Freezable], T]) -> Callable[[T_Freezable],
             setattr(self, "__method_cache", method_cache)
         if fname not in method_cache:
             method_cache[fname] = func(self)
-        return method_cache[fname]
+        return method_cache[fname]  # ty: ignore[unsound-return]
 
     # It would be convenient to `return property(wrapped)`.
     # But mypy looses track of the return type.

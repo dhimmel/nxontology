@@ -86,6 +86,7 @@ line-length = 88
 
 [tool.ruff.lint]
 select = [
+    "ANN",  # annotations on every function
     "B",  # flake8-bugbear
     "C",  # flake8-comprehensions
     "C90",  # mccabe
@@ -126,6 +127,7 @@ select = [
     "YTT",  # sys.version comparisons
 ]
 ignore = [
+    "ANN401",  # explicit Any, which node attributes need
     "E501",  # line too long
 ]
 
@@ -142,4 +144,5 @@ missing-type-argument = "error"
 possibly-missing-attribute = "error"
 possibly-missing-import = "error"
 possibly-unresolved-reference = "error"
+unsound-return = "error"
 unsupported-dynamic-base = "error"
